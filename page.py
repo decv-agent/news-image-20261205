@@ -1,4 +1,8 @@
 # page.py — Saturday 5 December 2026 broadsheet.
+# Giant date masthead, stat rail with story-number
+# superscripts, one-line UTC timeline, 3 heroes + 12 pictured
+# mediums (15 drawn), map with 15 pins, 18 numbered briefs,
+# DATE CHECK strip and certainty legend.
 import render as R
 import scenes
 import stories as S
@@ -10,8 +14,8 @@ CW = W - 2 * M
 
 
 def card(d, box, fill=R.CARD, outline=R.LINE):
-    d.rounded_rectangle(box, radius=6, fill=fill, outline=outline,
-                        width=1)
+    d.rounded_rectangle(box, radius=6, fill=fill,
+                        outline=outline, width=1)
 
 
 def masthead(d):
@@ -22,12 +26,12 @@ def masthead(d):
            fill=R.CREAM_TXT)
     R.text(d, (M + 2, 78), S.KICKER, "serif_it", 13,
            fill=(215, 222, 240))
-    R.text(d, (W - M, 10), "33 STORIES", "sans", 16, fill=R.CREAM_TXT,
-           anchor="ra")
-    R.text(d, (W - M, 32), "6 CONTINENTS · TIMES UTC", "sans", 11,
-           fill=R.GOLD, anchor="ra")
-    R.text(d, (W - M, 50), "15 drawn · 18 more inside", "sans", 10,
-           fill=(215, 222, 240), anchor="ra")
+    R.text(d, (W - M, 10), "33 STORIES", "sans", 16,
+           fill=R.CREAM_TXT, anchor="ra")
+    R.text(d, (W - M, 32), "6 CONTINENTS · TIMES UTC", "sans",
+           11, fill=R.GOLD, anchor="ra")
+    R.text(d, (W - M, 50), "15 drawn · 18 more inside", "sans",
+           10, fill=(215, 222, 240), anchor="ra")
     R.text(d, (W - M, 78), "evening edition", "serif_it", 12,
            fill=(215, 222, 240), anchor="ra")
     return 98
@@ -35,8 +39,10 @@ def masthead(d):
 
 def stat_rail(d, y):
     d.rectangle([0, y, W, y + 50], fill=(252, 249, 240))
-    R.text(d, (M + 2, y + 6), "SATURDAY IN", "sans", 9.5, fill=R.RED_DK)
-    R.text(d, (M + 2, y + 19), "NUMBERS", "sans", 9.5, fill=R.RED_DK)
+    R.text(d, (M + 2, y + 6), "SATURDAY IN", "sans", 9.5,
+           fill=R.RED_DK)
+    R.text(d, (M + 2, y + 19), "NUMBERS", "sans", 9.5,
+           fill=R.RED_DK)
     x = M + 62
     cell = (CW - 62) / len(S.STATS)
     for big, small, n in S.STATS:
@@ -78,17 +84,19 @@ def story_card(d, box, s, hero=False):
     scenes.SCENES[s["scene"]](td, (0, 0, aw, ah))
     d._image.paste(tmp, (int(ix0), int(iy0)))
     d.rectangle(art, outline=(0, 0, 0), width=1)
-    R.num_badge(d, ix0 + 4, iy0 + 4, s["n"], r=11 if hero else 9)
+    R.num_badge(d, ix0 + 4, iy0 + 4, s["n"],
+                r=11 if hero else 9)
     if s.get("banner"):
         bh = 15 if hero else 11
         d.rectangle([ix0, iy0 + art_h - bh, ix1, iy0 + art_h],
                     fill=R.NAVY)
-        R.text(d, ((ix0 + ix1) / 2, iy0 + art_h - bh / 2), s["banner"],
-               "sans", 9.5 if hero else 7.5, fill=R.CREAM_TXT,
-               anchor="mm")
+        R.text(d, ((ix0 + ix1) / 2, iy0 + art_h - bh / 2),
+               s["banner"], "sans", 9.5 if hero else 7.5,
+               fill=R.CREAM_TXT, anchor="mm")
     y = iy0 + art_h + 4
     col = R.REGION_COLORS[s["region"]]
-    R.text(d, (ix0, y), s["place"], "sans", 9 if hero else 8, fill=col)
+    R.text(d, (ix0, y), s["place"], "sans", 9 if hero else 8,
+           fill=col)
     y += 13 if hero else 11
     hs = 19 if hero else 13.5
     lines = R.wrap(d, s["headline"], "serif", hs, ix1 - ix0)
@@ -96,15 +104,16 @@ def story_card(d, box, s, hero=False):
                      leading=hs + 2, max_lines=2)
     ds = 10 if hero else 8
     lines = R.wrap(d, s["dek"], "sans", ds, ix1 - ix0)
-    y = R.text_lines(d, ix0, y + 1, lines, "sans", ds, fill=R.GREY,
-                     leading=ds + 2.5, max_lines=3 if hero else 2)
+    y = R.text_lines(d, ix0, y + 1, lines, "sans", ds,
+                     fill=R.GREY, leading=ds + 2.5,
+                     max_lines=3 if hero else 2)
     if hero and s.get("why"):
         y += 3
         d.rectangle([ix0, y, ix0 + 3, y + 24], fill=R.RED)
         lines = R.wrap(d, s["why"], "sans", 9.5, ix1 - ix0 - 8)
         y = R.text_lines(d, ix0 + 7, y, lines, "sans", 9.5,
                          fill=R.INK, leading=12, max_lines=2)
-    # footer: source left, certainty chip right
+    # footer: dating + source left, certainty chip right
     fy = y1 - (17 if hero else 15)
     if s.get("src"):
         R.text(d, (ix0, fy), s.get("when", "5 Dec") + " · " +
@@ -165,8 +174,8 @@ def world_map(d, box):
     card(d, box)
     x0, y0, x1, y1 = box
     pad = 7
-    R.text(d, (x0 + pad, y0 + 4), "WHERE IT HAPPENED", "sans", 10,
-           fill=R.RED_DK)
+    R.text(d, (x0 + pad, y0 + 4), "WHERE IT HAPPENED", "sans",
+           10, fill=R.RED_DK)
     R.text(d, (x1 - pad, y0 + 4), "pins 1-15", "sans", 8,
            fill=R.GREY, anchor="ra")
     mx0, my0, mx1, my1 = x0 + pad, y0 + 20, x1 - pad, y1 - 18
@@ -183,11 +192,10 @@ def world_map(d, box):
         cx, cy = px(lon, lat)
         r = 7.5
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=R.RED,
-                   outline=(255, 255, 255), width=1)
+                  outline=(255, 255, 255), width=1)
         R.text(d, (cx, cy), str(n), "sans", 8.5,
                fill=(255, 255, 255), anchor="mm")
-    R.text(d, (x0 + pad, y1 - 14),
-           "Pins match stories 1-15",
+    R.text(d, (x0 + pad, y1 - 14), "Pins match stories 1-15",
            "sans", 7, fill=R.GREY)
 
 
@@ -197,8 +205,8 @@ def briefs(d, box):
     pad = 8
     R.text(d, (x0 + pad, y0 + 4), "ALSO ON SATURDAY 5 DECEMBER",
            "sans", 10.5, fill=R.RED_DK)
-    R.text(d, (x1 - pad, y0 + 4), "16-33", "sans", 9, fill=R.GREY,
-           anchor="ra")
+    R.text(d, (x1 - pad, y0 + 4), "16-33", "sans", 9,
+           fill=R.GREY, anchor="ra")
     colw = (x1 - x0 - 2 * pad - 10) / 2
     per = (len(S.BRIEFS) + 1) // 2
     for ci in range(2):
@@ -209,7 +217,8 @@ def briefs(d, box):
             full = f"{place} {txt} - {src}"
             lines = R.wrap(d, full, "sans", 7.5, colw - 20)
             y = R.text_lines(d, x + 19, y, lines, "sans", 7.5,
-                             fill=R.INK, leading=9.5, max_lines=2)
+                             fill=R.INK, leading=9.5,
+                             max_lines=2)
             y += 1
 
 
@@ -229,16 +238,17 @@ def main():
     # DATE CHECK + legend strip
     y = band_bottom + 5
     lines = R.wrap(d, S.DATE_CHECK, "sans", 8, CW - 330)
-    R.text_lines(d, M, y, lines, "sans", 8, fill=R.INK, leading=10,
-                 max_lines=3)
+    R.text_lines(d, M, y, lines, "sans", 8, fill=R.INK,
+                 leading=10, max_lines=3)
     lines = R.wrap(d, S.LEGEND, "sans", 7.5, 320)
-    R.text_lines(d, W - M - 320, y, lines, "sans", 7.5, fill=R.GREY,
-                 leading=9.5, max_lines=3)
+    R.text_lines(d, W - M - 320, y, lines, "sans", 7.5,
+                 fill=R.GREY, leading=9.5, max_lines=3)
     R.text(d, (M, 1008),
-           "THE WORLD IN ONE DAY - Saturday 5 December 2026 - 33 "
-           "stories - sources as labelled", "sans", 8.5, fill=R.INK)
-    R.text(d, (W - M, 1008), "Drawings are illustrations, not photos.",
-           "sans", 8, fill=R.GREY, anchor="ra")
+           "THE WORLD IN ONE DAY - Saturday 5 December 2026 - "
+           "33 stories - sources as labelled", "sans", 8.5,
+           fill=R.INK)
+    R.text(d, (W - M, 1008), "Drawings are illustrations, not "
+           "photos.", "sans", 8, fill=R.GREY, anchor="ra")
     R.save_png(im, "entry.png")
     print("wrote entry.png")
 

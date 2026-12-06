@@ -1,204 +1,260 @@
-# stories.py — verified story set for Saturday 5 December 2026.
-# Wires cut-off 15:30 UTC Sat 5 Dec. Every contested figure
-# checked against two wire sources (Reuters/AP/AFP/CNN/UKMTO).
-# Dating: F-16 loss, Fujian fire (23:50 local), Syria six,
-# markets, SA ODI and chess Game 9 are Friday, dated in-line;
-# El Nino and Ethiopia are Thursday; Fort Hood, NROL-132, UFC
-# and evening football had not happened at cut-off.
+# stories.py — final-edition story set for Saturday
+# 5 December 2026. Wires re-swept Sunday 6 Dec morning;
+# every Saturday outcome verified against two wire
+# sources (Reuters/AP/AFP/BBC/CNN/UKMTO/IAEA/F1).
+# Dating: Plateau attacks ran Thu-Fri (toll given Sat);
+# Nauru order took effect 1 Dec (reported Sat); El Nino
+# warning was Thursday; F-16 was lost Friday (Iran's
+# friendly-fire claim is the Saturday item, brief 30);
+# Gambia's result and the F1 race fall on Sunday and
+# are excluded as outcomes. No FORECAST items remain.
 
-KICKER = ("Gambia votes by marble · Kyiv barrage, all-day cuts · "
-          "hostages at Reko Diq · Bitcoin at $41,400")
+KICKER = ("12 killed in Ukraine - Fort Hood gunman executed - "
+          "Reko Diq siege ends - Gambia counts its marbles")
 
 STATS = [
-    ("1,146,474", "Gambia voters\nmarble ballot", 1),
-    ("4", "killed Kyiv + Kaniv\nall-day power cuts", 2),
-    ("950", "rescued at Reko Diq\n~24 still held", 3),
-    ("65 yrs", "since last US military\nexecution - tonight", 4),
-    ("$41,400", "Bitcoin 13:05 GMT\n-13.8% on the day", 6),
-    ("26", "dead in Fujian\ntunnel fire, Fri night", 10),
+    ("12", "killed in Russian\nstrikes on Ukraine", 1),
+    ("8", "hostages killed at\nReko Diq mine", 2),
+    ("1961", "last US military\nexecution before Sat", 3),
+    ("1.15m", "Gambians registered\nto vote by marble", 4),
+    ("570", "suspected meningitis\ncases in Gaza: WHO", 5),
+    ("5", "tankers Iran says\nexploded in Gulf", 7),
+    ("3-0", "Chelsea over\n10-man Liverpool", 12),
 ]
 
-TIMELINE = ("00:29 Riyadh missile  ·  04:56 tanker hit  ·  "
-            "08:00 Gambia polls  ·  12:30 Chelsea-Liverpool  ·  "
-            "14:00 F1 quali  ·  17:00 polls close  ·  "
-            "19:00 Fort Hood  ·  19:48 Falcon 9")
+TIMELINE = [
+    ("00:29", "Riyadh missile\ndowned"),
+    ("03:59", "Tianwen-2\nsamples asteroid"),
+    ("08:00", "Gambia\npolls open"),
+    ("12:30", "Chelsea 3-0\nLiverpool"),
+    ("14:00", "Hadjar\ntakes pole"),
+    ("17:00", "Gambia\npolls close"),
+    ("19:17", "Hasan\nexecuted"),
+    ("21:00", "Falcon 9\nlifts off"),
+]
 
 HEROES = [
-    dict(n=1, place="GAMBIA · ELECTION", region="AFRICA",
-         field="Politics", cert="CONFIRMED", scene="ballot",
-         banner="MARBLE BALLOT - POLLS CLOSE 17:00",
-         headline="Gambia votes; Barrow seeks third term",
-         dek="1,146,474 voters drop marbles into steel drums; "
-             "Barrow favoured. Result due Sunday night.",
-         why="WHY IT MATTERS: a third term would test the "
-             "democracy that ended Jammeh's 22-year rule.",
-         src="Reuters / AP"),
-    dict(n=2, place="UKRAINE · WAR", region="EUROPE",
-         field="War", cert="CONFIRMED", scene="dam",
-         banner="4 KILLED - DAM ROAD SHUT",
-         headline="Barrage kills 4; all-day power cuts",
-         dek="Ballistic missiles hit Kyiv and the Kaniv dam "
-             "overnight; Ukrenergo orders round-the-clock "
-             "cuts in most regions Saturday.",
-         why="WHY IT MATTERS: winter grid strikes leave "
-             "millions facing hours without heat or light.",
+    dict(n=1, place="UKRAINE - WAR", region="EUROPE",
+         field="War", cert="CONFIRMED", scene="ukraine",
+         tag="12 KILLED",
+         headline="Russian strikes kill at least 12; "
+                  "power cut all day",
+         dek="123 drones and 25 cruise missiles overnight; "
+             "ballistic hits on Kyiv and the Kaniv dam. "
+             "Hourly cuts in most regions Saturday.",
+         why="WHY IT MATTERS: winter strikes leave "
+             "millions facing blackouts.",
          src="Reuters / Ukrenergo"),
-    dict(n=3, place="PAKISTAN · SIEGE", region="SOUTH ASIA",
-         field="Unrest", cert="CONFIRMED", scene="mine",
-         banner="950 OUT - HOSTAGES HELD",
-         headline="Hostages held at Reko Diq mine",
-         dek="Militants rammed Barrick's copper-gold camp "
-             "Friday night; about 950 evacuated, some two "
-             "dozen hostages held, 8 dead in all.",
-         why="WHY IT MATTERS: the siege threatens one of "
-             "the world's largest copper-gold projects.",
-         src="Reuters / AFP"),
+    dict(n=2, place="PAKISTAN - SIEGE", region="SOUTH ASIA",
+         field="Unrest", cert="CONFIRMED", scene="reko",
+         tag="8 HOSTAGES DEAD",
+         headline="Reko Diq siege ends: 8 hostages "
+                  "killed, gunmen dead",
+         dek="Troops retook Barrick's camp Saturday; "
+             "captors killed 8 hostages (one Australian, "
+             "two South Africans). All 7 gunmen dead; "
+             "1,000+ out, mine suspended.",
+         why="WHY IT MATTERS: a flagship copper-gold "
+             "project is shut.",
+         src="AP / Reuters"),
+    dict(n=3, place="UNITED STATES - JUSTICE",
+         region="N. AMERICA", field="Courts",
+         cert="CONFIRMED", scene="forthood",
+         tag="1ST SINCE 1961",
+         headline="Firing squad executes Fort Hood "
+                  "gunman",
+         dek="Nidal Hasan, who killed 13 in 2009, was "
+             "shot by a 14-soldier squad at 19:17 GMT, "
+             "minutes after the Supreme Court rejected "
+             "his last plea.",
+         why="WHY IT MATTERS: first US military "
+             "execution since 1961.",
+         src="AP / CNN"),
 ]
 
 MEDIUMS = [
-    dict(n=4, place="USA · JUSTICE", region="N. AMERICA",
-         field="Courts", cert="FORECAST", scene="prison",
-         banner="TONIGHT 19:00 GMT",
-         headline="Fort Hood firing squad set for tonight",
-         dek="Nidal Hasan, who killed 13 in 2009, faces the "
-             "first US military execution since 1961.",
+    dict(n=4, place="THE GAMBIA - ELECTION",
+         region="AFRICA", field="Politics",
+         cert="CONFIRMED", scene="gambia",
+         tag="COUNTING",
+         headline="Polls close; Gambia counts "
+                  "marble votes",
+         dek="Barrow seeks a third term against six "
+             "challengers; counting began at 17:00 GMT. "
+             "Result due Sunday.",
          src="Reuters / AP"),
-    dict(n=5, place="SAUDI ARABIA · WAR", region="MIDDLE EAST",
-         field="War", cert="REPORTED", scene="missile",
-         banner="MISSILE DOWNED - PIER HIT",
-         headline="Houthi missile downed over Riyadh",
-         dek="Coalition says it destroyed a missile aimed "
-             "at Riyadh; a second hit Farasan pier.",
-         src="Reuters / SPA"),
-    dict(n=6, place="CRYPTO · MARKETS", region="GLOBAL",
-         field="Markets", cert="DATA", scene="btc",
-         banner="$41,400 AT 13:05 GMT",
-         headline="Bitcoin crash deepens to $41,400",
-         dek="Down 13.8% by 13:05 GMT after an overnight "
-             "flash low near $41,500, lowest since 2024.",
-         src="Reuters"),
-    dict(n=7, place="UAE · HORMUZ", region="MIDDLE EAST",
-         field="War", cert="CONFIRMED", scene="ship",
-         banner="33 CREW SAFE",
-         headline="Tanker hit off Fujairah",
-         dek="Projectile struck Desh Viraat at 04:56 GMT; "
-             "fire out, 33 crew safe, attacker unnamed.",
-         src="Reuters / UKMTO"),
-    dict(n=8, place="IRAN · CLAIM", region="MIDDLE EAST",
-         field="War", cert="CLAIM", scene="plane",
-         banner="CAUSE UNVERIFIED",
-         headline="Iran: friendly fire downed F-16",
-         dek="Tehran says another US jet shot down the "
-             "F-16 lost Friday; pilot rescued, cause open.",
-         when="Fri loss · Sat claim", src="CNN / AP"),
-    dict(n=9, place="GAZA · STORMS", region="MIDDLE EAST",
-         field="Disaster", cert="CONFIRMED", scene="tents",
-         banner="12 CAMPS FLOODED",
+    dict(n=5, place="GAZA - HUMANITARIAN",
+         region="MIDDLE EAST", field="Disaster",
+         cert="REPORTED", scene="gaza",
+         tag="12 CAMPS",
          headline="Storms flood 12 Gaza camps",
-         dek="Rain flooded camps housing 4,000+ people; "
-             "WHO warns of 570 meningitis cases.",
+         dek="Rain swamped 12 camps, hitting 4,000+ "
+             "people; WHO warns of 570 meningitis "
+             "cases (warned Fri).",
          src="Al Jazeera / WHO"),
-    dict(n=10, place="CHINA · FIRE", region="EAST ASIA",
-         field="Disaster", cert="CONFIRMED", scene="tunnel",
-         banner="26 DEAD",
-         headline="Fujian tunnel fire kills 26",
-         dek="Truck blaze at 23:50 Friday smoked out the "
-             "Jikeng tunnel, trapping a bus.",
-         when="Fri night · reported Sat", src="Reuters / CCTV"),
-    dict(n=11, place="INDIA · AVIATION", region="SOUTH ASIA",
-         field="Business", cert="CONFIRMED", scene="plane",
-         banner="GROUNDED 5-10 DEC",
-         headline="SpiceJet halts scheduled flights",
-         dek="All scheduled services suspended six days "
-             "from today; charters fly, restart 11 Dec.",
-         src="PTI / Reuters"),
-    dict(n=12, place="ENGLAND · FOOTBALL", region="EUROPE",
-         field="Sport", cert="CONFIRMED", scene="football",
-         banner="CHELSEA 3-0 LIVERPOOL",
-         headline="Chelsea thump ten-man Liverpool",
-         dek="Caicedo, Emegha, Estevao score; Barcola sent "
-             "off. Arsenal stay top on 30 points.",
-         src="NBC / wires"),
-    dict(n=13, place="QATAR · DOHA FORUM", region="MIDDLE EAST",
-         field="Politics", cert="CONFIRMED", scene="doha",
-         banner="1.6M CASUALTIES - MI6",
-         headline="MI6 chief: Russia losing slowly",
-         dek="Metreweli puts Russian casualties at 1.6m "
-             "since 2022, warns AI could speed weapons.",
-         src="Reuters / CNN"),
-    dict(n=14, place="VENEZUELA · RALLY", region="LATIN AM.",
-         field="Politics", cert="REPORTED", scene="rally",
-         banner="COROMOTO PILGRIMAGE",
-         headline="Gonzalez joins Machado at Guanare",
-         dek="Back from exile, Gonzalez joins Machado's "
-             "Saturday 'pilgrimage of hope'.",
-         src="AP / AFP"),
-    dict(n=15, place="INDONESIA · PAPUA", region="SE ASIA",
-         field="Unrest", cert="REPORTED", scene="village",
-         banner="62 DEAD - 11,111 FLED",
-         headline="Papua toll put at 62",
-         dek="Police said Friday 62 dead, 11,111 displaced; "
-             "some counts run higher.",
-         when="Fri toll · Sat reports", src="AP / Polri"),
+    dict(n=6, place="SAUDI ARABIA - WAR",
+         region="MIDDLE EAST", field="War",
+         cert="REPORTED", scene="houthi",
+         tag="MISSILE DOWNED",
+         headline="Saudis say Houthi missile "
+                  "downed over Riyadh",
+         dek="Coalition destroyed a ballistic missile "
+             "aimed at Riyadh; a second hit Farasan "
+             "pier, no injuries.",
+         src="Reuters / SPA"),
+    dict(n=7, place="IRAN - GULF", region="MIDDLE EAST",
+         field="War", cert="CLAIM", scene="tankers",
+         tag="5 TANKERS?",
+         headline="IRGC says 5 tankers exploded "
+                  "in the Gulf",
+         dek="Iran says illicit crude-transfer ships "
+             "caught fire; AP could not verify. "
+             "UKMTO logged a tanker hit 04:56.",
+         src="IRGC / AP"),
+    dict(n=8, place="QATAR - DIPLOMACY",
+         region="MIDDLE EAST", field="Politics",
+         cert="CONFIRMED", scene="doha",
+         tag="24TH FORUM",
+         headline="Doha Forum opens on "
+                  "'global trust'",
+         dek="6,750 delegates from 126 countries; "
+             "Guterres honoured. MI6 puts Russian "
+             "casualties at 1.6m.",
+         src="QNA / Reuters"),
+    dict(n=9, place="VENEZUELA - POLITICS",
+         region="LATIN AM.", field="Politics",
+         cert="CONFIRMED", scene="convoy",
+         tag="LEADER UNHURT",
+         headline="Stones thrown at Machado's "
+                  "convoy",
+         dek="Stones hit the opposition leader's convoy "
+             "en route to Guanare; no injuries. "
+             "Gonzalez joined her.",
+         src="Reuters / AFP"),
+    dict(n=10, place="NIGERIA - ATTACKS",
+         region="AFRICA", field="Unrest",
+         cert="REPORTED", scene="village",
+         tag="30+ KILLED",
+         headline="Plateau raids: at least 30 "
+                  "killed, villages burnt",
+         dek="Gunmen hit Barkin Ladi villages Thu-Fri; "
+             "Sat tolls run 30 to 62, with 1,000+ "
+             "houses burnt.",
+         when="Thu-Fri attacks - Sat toll",
+         src="Reuters / AFP"),
+    dict(n=11, place="UAE - FORMULA 1",
+         region="MIDDLE EAST", field="Sport",
+         cert="CONFIRMED", scene="f1",
+         tag="MAIDEN POLE",
+         headline="Hadjar takes first F1 pole "
+                  "in Abu Dhabi",
+         dek="Hadjar laps 1:23.956 to beat Antonelli "
+             "and Russell for Sunday's finale grid.",
+         src="F1 / Reuters"),
+    dict(n=12, place="ENGLAND - FOOTBALL",
+         region="EUROPE", field="Sport",
+         cert="CONFIRMED", scene="football",
+         tag="CHE 3-0 LIV",
+         headline="Chelsea beat 10-man "
+                  "Liverpool 3-0",
+         dek="Caicedo, Emegha and Estevao score after "
+             "Barcola's red card on the hour.",
+         src="Reuters / Sky"),
+    dict(n=13, place="AUSTRALIA - CRICKET",
+         region="OCEANIA", field="Sport",
+         cert="CONFIRMED", scene="cricket",
+         tag="1 WICKET",
+         headline="Sixers win WBBL final off "
+                  "the last over",
+         dek="Sixers 124/9 chase Perth's 123/9 with "
+             "a ball to spare; Gardner stars.",
+         src="ESPNcricinfo"),
 ]
 
 PINS = [
-    (1, -15.5, 13.4), (2, 30.5, 50.4), (3, 61.7, 29.2),
-    (4, -97.7, 31.1), (5, 46.7, 24.6), (6, -40.0, 15.0),
-    (7, 58.5, 23.8), (8, 54.0, 27.8), (9, 34.4, 31.4),
-    (10, 120.2, 27.3), (11, 77.0, 28.5), (12, -0.2, 51.5),
-    (13, 49.8, 24.2), (14, -69.7, 9.0), (15, 139.0, -4.0),
+    (1, 30.5, 50.4), (2, 61.7, 29.2), (3, -97.7, 31.1),
+    (4, -15.5, 13.4), (5, 34.4, 31.4), (6, 46.7, 24.6),
+    (7, 56.5, 26.5), (8, 51.5, 25.3), (9, -69.7, 9.0),
+    (10, 8.9, 9.5), (11, 54.6, 24.5), (12, -0.2, 51.5),
+    (13, 151.2, -33.9),
 ]
 
+# (number, place, text, source)
 BRIEFS = [
-    (16, "ABU DHABI F1", "Hadjar tops Q1 1:24.544; race Sun 13:00",
-     "Autosport"),
-    (17, "GENEVA CHESS", "Rest day; Sindarov leads Gukesh 5.5-3.5",
-     "FIDE"),
-    (18, "HOCHFILZEN", "French biathlon double: Perrot, Simon win",
-     "ProXC"),
-    (19, "PREMIER LEAGUE", "Tonight: Forest-Brighton 17:30, Brentford-Man City 20:00",
-     "EPL"),
-    (20, "UFC RIYADH", "Adesanya v Kopylov main card 18:00 GMT",
+    (14, "PREMIER LEAGUE",
+     "Brentford 1-1 Man City, Thiago 88'; Villa 3-3 Palace",
+     "PL"),
+    (15, "PREMIER LEAGUE",
+     "Man Utd 3-1 Coventry after protest delay; Leeds 2-1",
+     "PL"),
+    (16, "EUROPE FOOTBALL",
+     "Barca 4-1 Celta; Frosinone 4-4 Inter; Lecce stun Napoli",
+     "Reuters"),
+    (17, "UFC RIYADH",
+     "Kopylov outpoints Adesanya; Garry TKOs Amosov R4",
      "UFC"),
-    (21, "SPACE", "Falcon 9 NROL-132 due 19:48 GMT tonight",
+    (18, "SPACE",
+     "Falcon 9 launches NROL-132 at 21:00; booster lands",
      "SpaceX"),
-    (22, "ZAPORIZHZHIA", "IAEA truce in force to repair power line",
+    (19, "CHINA - SPACE",
+     "Tianwen-2 grabs first asteroid sample 03:59 GMT",
+     "CNSA"),
+    (20, "CRYPTO",
+     "Bitcoin low $40,833 at 13:09 GMT; closes near $43k",
+     "CoinGlass"),
+    (21, "GREECE - CYBER",
+     "Tax portal offline ~3h Sat after cyberattack",
+     "BBC"),
+    (22, "INDIA - AVIATION",
+     "SpiceJet 6-day halt to scheduled flights begins",
+     "PTI"),
+    (23, "UKRAINE - NUCLEAR",
+     "Zaporizhzhia power restored Sat; 9th IAEA truce",
      "IAEA"),
-    (23, "LEBANON", "Hezbollah chief vows protest campaign",
+    (24, "NAURU - HEALTH",
+     "HIV test required for Fiji arrivals (order 1 Dec)",
+     "AFP"),
+    (25, "US WEATHER",
+     "Tornado damages homes at Nacogdoches, Texas Sat eve",
+     "Fox Wx"),
+    (26, "BIATHLON",
+     "French pursuit double at Hochfilzen: Simon, Perrot",
+     "IBU"),
+    (27, "GENEVA CHESS",
+     "Rest day Sat; Sindarov leads Gukesh 5.5-3.5 (G9 Fri)",
+     "FIDE"),
+    (28, "LEBANON",
+     "Hezbollah chief vows protest campaign vs government",
      "Reuters"),
-    (24, "EL NINO", "Strongest since 1950, WMO warned Thu; peak Dec-Jan",
-     "WMO"),
-    (25, "US WEATHER", "Tornado threat Sat evening, Texas to Arkansas",
-     "SPC"),
-    (26, "MARKETS FRI", "S&P -1.47%, payrolls -6,000, Nvidia -8%",
-     "Reuters"),
-    (27, "MERCOSUR FRI", "Lula breaks joint-deal rule; Milei takes chair",
-     "AP"),
-    (28, "ETHIOPIA THU", "Executive presidency approved; Abiy president Apr 2027",
-     "Reuters"),
-    (29, "CRICKET FRI", "South Africa beat Bangladesh by 123 runs, lead series 2-0",
-     "wires"),
-    (30, "SYDNEY", "Heat eases Sat after Friday's 40C peak, fire bans",
-     "Reuters"),
-    (31, "PACIFIC", "M6.1 quake 05:49 GMT, remote ridge, no tsunami",
+    (29, "SYDNEY",
+     "Cools Sat after Friday's 40C peak and fire bans",
+     "BoM"),
+    (30, "IRAN - CLAIM",
+     "Tehran: friendly fire downed F-16 lost Friday",
+     "CNN"),
+    (31, "PACIFIC",
+     "M6.1 quake 05:49 GMT on remote ridge; no tsunami",
      "USGS"),
-    (32, "SYRIA FRI", "Israel says it killed 6 armed suspects in south",
-     "Reuters"),
-    (33, "ABU DHABI", "Imagine Dragons headline F1 Saturday night",
+    (32, "ABU DHABI",
+     "Imagine Dragons headline F1 Saturday night concert",
      "wires"),
+    (33, "CLIMATE",
+     "El Nino strongest since 1950, WMO warned Thu",
+     "WMO"),
 ]
 
 DATE_CHECK = (
-    "DATE CHECK - wires to 15:30 UTC Sat. Dated in their lines: "
-    "F-16 loss Fri (Iran claim Sat) - Fujian fire Fri 23:50 local "
-    "- Syria six, markets, SA ODI, chess Game 9 Fri - El Nino, "
-    "Ethiopia Thu. NOT YET HAPPENED: Fort Hood 19:00, Falcon 9 "
-    "19:48, UFC 18:00, evening football, Gambia result Sun, "
-    "F1 race Sun 13:00. Left out: Buffett death Tue 1 Dec, "
-    "Kim-China visit 1-3 Dec, NZ-India Test ended 1 Dec."
+    "DATE CHECK - a record, not a forecast: compiled Sun "
+    "6 Dec from Saturday reports. LEFT OUT, NOT 5 DEC: "
+    "Fujian tunnel fire Fri 23:50 local (26 dead) - "
+    "F-16 loss Fri (Iran claim Sat, brief 30) - Sydney "
+    "40C peak Fri - US payrolls -6,000 Fri - chess Game 9 "
+    "Fri - Buffett death Tue 1 Dec - Gambia result and "
+    "F1 race Sun 6 Dec. Dated in their lines: Plateau "
+    "attacks Thu-Fri, Nauru order 1 Dec, El Nino Thu."
 )
 
-LEGEND = ("CONFIRMED 2+ outlets - REPORTED one outlet - CLAIM "
-          "one side, unverified - DATA market quote - FORECAST "
-          "due later today")
+LEGEND = ("CONFIRMED 2+ outlets - REPORTED one outlet or "
+          "local count - CLAIM one side, unverified - "
+          "Every card dated 5 Dec unless its line says "
+          "otherwise - Drawings are illustrations")

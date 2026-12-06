@@ -19,7 +19,7 @@ STATS = [
     ("1.15m", "Gambians registered\nto vote by marble", 4),
     ("570", "suspected meningitis\ncases in Gaza: WHO", 5),
     ("5", "tankers Iran says\nexploded in Gulf", 7),
-    ("3-0", "Chelsea over\n10-man Liverpool", 12),
+    ("148", "drones + cruise missiles\nlaunched at Ukraine", 1),
 ]
 
 TIMELINE = [
@@ -232,15 +232,15 @@ BRIEFS = [
     (30, "IRAN - CLAIM",
      "Tehran: friendly fire downed F-16 lost Friday",
      "CNN"),
-    (31, "PACIFIC",
-     "M6.1 quake 05:49 GMT on remote ridge; no tsunami",
-     "USGS"),
-    (32, "ABU DHABI",
-     "Imagine Dragons headline F1 Saturday night concert",
-     "wires"),
-    (33, "CLIMATE",
-     "El Nino strongest since 1950, WMO warned Thu",
-     "WMO"),
+    (31, "BOLIVIA",
+     "Diesel strike enters day six; talks stall in La Paz",
+     "Reuters"),
+    (32, "ROME - ITALY",
+     "Meloni opens Atreju; pledges 2.5bn euro energy help",
+     "LaPresse"),
+    (33, "UGANDA",
+     "Bus-taxi crash in Kassanda kills 10, six critical",
+     "police"),
 ]
 
 DATE_CHECK = (
@@ -250,8 +250,8 @@ DATE_CHECK = (
     "F-16 loss Fri (Iran claim Sat, brief 30) - Sydney "
     "40C peak Fri - US payrolls -6,000 Fri - chess Game 9 "
     "Fri - Buffett death Tue 1 Dec - Gambia result and "
-    "F1 race Sun 6 Dec. Dated in their lines: Plateau "
-    "attacks Thu-Fri, Nauru order 1 Dec, El Nino Thu."
+    "F1 race Sun 6 Dec - El Nino warning Thu. Dated in "
+    "their lines: Plateau attacks Thu-Fri, Nauru order 1 Dec."
 )
 
 LEGEND = ("CONFIRMED 2+ outlets - REPORTED one outlet or "
